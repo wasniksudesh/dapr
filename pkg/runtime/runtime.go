@@ -703,8 +703,7 @@ func (a *DaprRuntime) initRuntime(ctx context.Context) error {
 	if rerr := a.reserveInternalGRPCServerPort(ctx); rerr != nil {
 		log.Warnf("could not reserve internal gRPC port before component initialization; it will be bound when the internal gRPC server starts: %v", rerr)
 	}
-	// If the port was reserved but init returns before the internal gRPC
-	// server takes ownership of the listener, release it.
+
 	defer func() {
 		if cerr := a.closeUnstartedInternalGRPCListener(); cerr != nil {
 			log.Warnf("failed to close reserved internal gRPC listener: %v", cerr)
